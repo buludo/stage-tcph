@@ -35,6 +35,10 @@ const navConfig: navItem[] = [
 		text: "CONCERTS & EVENTS",
 		dropdown: [
 			{
+				text: "Season 2026",
+				link: "/blog/xingguangxiadeyuezhang/",
+			},
+			{
 				text: "Season 2025",
 				link: "/blog/qinlianqixiang/",
 			},
