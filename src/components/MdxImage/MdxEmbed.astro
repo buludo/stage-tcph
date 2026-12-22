@@ -11,6 +11,11 @@ interface Props extends HTMLAttributes<"embed"> {
 	maxWidth?: number;
 	/** Set to false to open with the thumbnail rail collapsed, giving the page the full width. */
 	thumbnails?: boolean;
+	/**
+	 * Single-page images shown instead of the PDF on narrow screens, where phones
+	 * render embedded PDFs badly or not at all.
+	 */
+	pages?: string[];
 }
 
 const {
@@ -19,6 +24,7 @@ const {
 	view = "FitH",
 	maxWidth = 760,
 	thumbnails = true,
+	pages = [],
 	class: className,
 	width,
 	height,
@@ -44,11 +50,39 @@ const narrowRatio = (ratio / 1.06).toFixed(4);
 ---
 
 <div
-	class="pdf-breakout"
+	class:list={["pdf-breakout", { "pdf-breakout--has-pages": pages.length > 0 }]}
 	style={`--pdf-max: ${maxWidth}px; --pdf-narrow: ${narrowRatio}; --pdf-wide: ${wideRatio};`}
 >
 	<embed src={resolvedSrc} class:list={["pdf-embed", className]} {...rest} />
 </div>
+
+{
+	pages.length > 0 && (
+		<div class="pdf-pages not-content">
+			<ol class="pdf-pages-track" tabindex="0" aria-label="節目冊頁面">
+				{pages.map((page, i) => (
+					<li>
+						<a href={withBase(page)} target="_blank" rel="noopener">
+							<img
+								src={withBase(page)}
+								alt={`節目冊第 ${i + 1} 頁`}
+								width="1200"
+								height="1697"
+								loading="lazy"
+							/>
+						</a>
+						<span>
+							{i + 1} / {pages.length}
+						</span>
+					</li>
+				))}
+			</ol>
+			<a class="pdf-pages-open" href={basedSrc} target="_blank" rel="noopener">
+				開啟完整 PDF
+			</a>
+		</div>
+	)
+}
 
 <style>
 	/* Break out of the article's prose column so the page gets more width. */
@@ -65,7 +99,51 @@ const narrowRatio = (ratio / 1.06).toFixed(4);
 		aspect-ratio: var(--pdf-narrow);
 	}
 
+	.pdf-pages-track {
+		display: flex;
+		gap: 0.75rem;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		list-style: none;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+	}
+	.pdf-pages-track li {
+		flex: 0 0 92%;
+		scroll-snap-align: center;
+		text-align: center;
+	}
+	.pdf-pages-track img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 4px;
+	}
+	.pdf-pages-track span {
+		display: block;
+		padding: 0.4rem 0;
+		font-size: 0.85rem;
+	}
+	.pdf-pages-open {
+		display: inline-block;
+		padding: 0.5rem 0;
+		color: #003360;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	@media (max-width: 767.98px) {
+		.pdf-breakout--has-pages {
+			display: none;
+		}
+	}
+
 	@media (min-width: 768px) {
+		.pdf-pages {
+			display: none;
+		}
+
 		.pdf-embed {
 			aspect-ratio: var(--pdf-wide);
 		}
