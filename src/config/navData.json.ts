@@ -51,7 +51,7 @@ const navConfig: navItem[] = [
 				link: "/categories/2023concerts/",
 			},
 			{
-				text: "Season 2020",
+				text: "Musicians",
 				link: "/categories/musicians/",
 			},
 			{
