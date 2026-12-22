@@ -1,6 +1,15 @@
 import { glob } from "astro/loaders";
 import { defineCollection, reference, z } from "astro:content";
 
+// Dates such as "Jun 3 2026" have no time zone, so JavaScript reads them as local
+// midnight. Dates are displayed in UTC, which showed the day before in Taiwan.
+const parseDate = (val: string | Date) => {
+	const date = new Date(val);
+	const hasTimeZone =
+		typeof val !== "string" || /^\d{4}-\d{2}-\d{2}$|Z$|[+-]\d{2}:?\d{2}$|GMT|UTC/.test(val);
+	return hasTimeZone ? date : new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+};
+
 // Type-check frontmatter using a schema
 const blogCollection = defineCollection({
 	loader: glob({ pattern: "**/[^_]*{md,mdx}", base: "./src/data/blog" }),
@@ -11,14 +20,11 @@ const blogCollection = defineCollection({
 			// reference the authors collection https://docs.astro.build/en/guides/content-collections/#defining-collection-references
 			authors: z.array(reference("authors")),
 			// Transform string to Date object
-			pubDate: z
-				.string()
-				.or(z.date())
-				.transform((val) => new Date(val)),
+			pubDate: z.string().or(z.date()).transform(parseDate),
 			updatedDate: z
 				.string()
 				.optional()
-				.transform((str) => (str ? new Date(str) : undefined)),
+				.transform((str) => (str ? parseDate(str) : undefined)),
 			heroImage: image(),
 			categories: z.array(z.string()),
 			// blog posts will be excluded from build if draft is "true"
