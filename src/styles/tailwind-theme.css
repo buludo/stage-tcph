@@ -5,17 +5,17 @@
  */
 @theme {
 	/* primary colors */
-	--color-primary-50: var(--color-blue-50);
-	--color-primary-100: var(--color-blue-100);
-	--color-primary-200: var(--color-blue-200);
-	--color-primary-300: var(--color-blue-300);
-	--color-primary-400: var(--color-blue-400);
-	--color-primary-500: var(--color-blue-500);
-	--color-primary-600: var(--color-blue-600);
-	--color-primary-700: var(--color-blue-700);
-	--color-primary-800: var(--color-blue-800);
-	--color-primary-900: var(--color-blue-900);
-	--color-primary-950: var(--color-blue-950);
+	--color-primary-50: var(--color-navy-50);
+	--color-primary-100: var(--color-navy-100);
+	--color-primary-200: var(--color-navy-200);
+	--color-primary-300: var(--color-navy-300);
+	--color-primary-400: var(--color-navy-400);
+	--color-primary-500: var(--color-navy-500);
+	--color-primary-600: var(--color-navy-600);
+	--color-primary-700: var(--color-navy-700);
+	--color-primary-800: var(--color-navy-800);
+	--color-primary-900: var(--color-navy-900);
+	--color-primary-950: var(--color-navy-950);
 
 	/* brand navy, sampled from the TCPH logo (700 is the logo's exact ink) */
 	--color-navy-50: #f2f6fa;
@@ -30,11 +30,11 @@
 	--color-navy-900: #002443;
 	--color-navy-950: #001a30;
 
-	/* base colors */
+	/* base colors: warm ivory for surfaces and borders, gray for text */
 	--color-base-50: var(--color-gray-50);
-	--color-base-100: var(--color-gray-100);
-	--color-base-200: var(--color-gray-200);
-	--color-base-300: var(--color-gray-300);
+	--color-base-100: #faf7f1;
+	--color-base-200: #e6dfd2;
+	--color-base-300: #d6ccba;
 	--color-base-400: var(--color-gray-400);
 	--color-base-500: var(--color-gray-500);
 	--color-base-600: var(--color-gray-600);
