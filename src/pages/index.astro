@@ -1,86 +1,456 @@
 ---
-import Button from "@components/Button/Button.astro";
-// components
-import Hero from "@components/Hero/Hero.astro";
-import PostCard from "@components/PostCard/PostCard.astro";
-// data
+import "@fontsource-variable/noto-serif-tc";
+
 import siteData from "@config/siteData.json";
-// utils
 import { formatPosts, getAllPosts } from "@js/blogUtils";
 import { withBase } from "@js/pathUtils";
-// layout
+import { categorify, formatDate } from "@js/textUtils";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
+import { YouTube } from "astro-embed";
+import { Icon } from "astro-icon/components";
 
 const posts = await getAllPosts();
-const recentPosts = formatPosts(posts, { limit: 1 });
+const [latest] = formatPosts(posts, { limit: 1 });
 
-import { YouTube } from "astro-embed";
+const videos = [
+	{
+		id: "https://www.youtube.com/watch?v=v5AOQdUlLac",
+		title: "威尼斯狂歡節變奏曲",
+		detail: "Variations on “The Carnival of Venice”｜侯傳安",
+	},
+	{
+		id: "https://www.youtube.com/watch?v=8Vt2KgRrynA",
+		title: "布魯赫 G 小調小提琴協奏曲",
+		detail: "Max Bruch: Violin Concerto in G minor｜游山",
+	},
+	{
+		id: "https://www.youtube.com/watch?v=xeATsOSGHhM",
+		title: "拉威爾《吉普賽人》",
+		detail: "Ravel: Tzigane",
+	},
+];
 ---
 
 <BaseLayout title={siteData.title} description={siteData.description}>
-	<Hero />
-
-	<div
-		class="h-screen w-full bg-[url('https://images.unsplash.com/9/fields.jpg?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHwxMXx8bGVudGFscyUyMGZhcm18ZW58MHwwfHx8MTcxMjc0NjE1OXww&ixlib=rb-4.0.3&q=80&w=1080')] bg-cover bg-center bg-no-repeat"
-	>
-		<div
-			class="relative h-screen overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 text-white"
-		>
-			<div class="absolute inset-0">
-				<img
-					src={withBase("/images/qinlianqixiang/20250905_1307.jpg")}
-					alt="Background Image"
-					class="h-full w-full object-cover object-center"
-				/>
-				<div class="absolute inset-0 bg-black opacity-50"></div>
+	<div class="home">
+		<section class="hero">
+			<img
+				src={withBase("/images/pages/home2026bright.jpg")}
+				alt="台北城市愛樂全體團員於音樂廳管風琴前合影"
+				width="2048"
+				height="1365"
+				fetchpriority="high"
+				class="hero-photo"
+			/>
+			<div class="hero-band">
+				<div class="site-container hero-band-inner">
+					<h1>
+						<span class="hero-zh">台北城市愛樂</span>
+						<span class="hero-en" lang="en">Taipei City Philharmonic</span>
+					</h1>
+					<!-- works as a plain link without JavaScript; the script below opens it in place -->
+					<a
+						class="hero-play"
+						href="https://www.youtube.com/watch?v=sm-zJkqUJcQ&t=19"
+						target="_blank"
+						rel="noopener"
+						data-play-hero
+					>
+						<span class="hero-play-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+								<path d="M8 5v14l11-7z"></path>
+							</svg>
+						</span>
+						<span>
+							<span class="hero-play-label">播放演出影片</span>
+							<span class="hero-play-title">2025《琴戀。奇響》Tico Tico no Fubá</span>
+						</span>
+					</a>
+				</div>
 			</div>
+		</section>
 
-			<div class="relative z-10 flex h-full flex-col items-center justify-center text-center">
-				<h1 class="mb-4 text-5xl leading-tight font-bold">
-					<br />古典<br /><br />不是一味守舊不變
-				</h1>
-				<p class="mb-8 text-lg text-gray-300">
-					台北城市愛樂帶您品味單純音符下散發的獨特魅力。<br
-					/>葛令卡《盧斯蘭與魯蜜拉》序曲、柴科夫斯基《詼諧圓舞曲》、蕭《單簧管協奏曲》、普羅科菲夫《騎士之舞》……
-				</p>
+		<section class="site-container about">
+			<img
+				src={withBase("/images/qinlianqixiang/20250905_1307-1024x683.jpg")}
+				srcset={`${withBase("/images/qinlianqixiang/20250905_1307-1024x683.jpg")} 1024w, ${withBase("/images/qinlianqixiang/20250905_1307.jpg")} 1800w`}
+				sizes="(min-width: 768px) 60vw, 100vw"
+				alt="指揮帶領樂團排練"
+				loading="lazy"
+				class="about-photo"
+			/>
+			<div>
+				<h2 class="about-title">古典<br />不是一味守舊不變</h2>
+				<p class="about-lead">台北城市愛樂帶您品味單純音符下散發的獨特魅力。</p>
+				<p class="about-next">2027 敬請期待</p>
+			</div>
+		</section>
 
-				<a
-					href="https://www.opentix.life/o/1384450212187127809?srsltid=AfmBOoo_sLxMdm-knbneuH3RqnpkwEyLqT2w6FNMm8cE4dbnWqo1Myxc"
-					class="transform rounded-full bg-yellow-400 px-6 py-2 text-lg font-semibold text-gray-900 transition duration-300 ease-in-out hover:scale-105 hover:bg-yellow-300 hover:shadow-lg"
-					target="_blank"
-				>
-					立即購票
+		<section class="news">
+			<div class="site-container">
+				<h2 class="section-title">News</h2>
+				<a class="news-card" href={withBase(`/blog/${latest.id}/`)}>
+					<Image
+						src={latest.data.heroImage}
+						alt={`${latest.data.title} 海報`}
+						width={760}
+						quality="high"
+						class="news-poster"
+					/>
+					<div class="news-body">
+						<p class="news-meta">
+							<span>{latest.data.categories.map((c) => categorify(c)).join(", ")}</span>
+							<time datetime={latest.data.pubDate.toISOString()}>
+								{formatDate(latest.data.pubDate)}
+							</time>
+						</p>
+						<h3 class="news-title">{latest.data.title}</h3>
+						{
+							latest.data.description !== latest.data.title && (
+								<p class="news-description">{latest.data.description}</p>
+							)
+						}
+						<span class="news-more">
+							查看音樂會
+							<Icon name="tabler:arrow-narrow-right" class="h-6 w-6" aria-hidden="true" />
+						</span>
+					</div>
 				</a>
 			</div>
-		</div>
-	</div>
+		</section>
 
-	<div class="site-container mt-10">
-		<div class="mx-auto max-w-3xl md:mt-12">
-			<YouTube id="https://www.youtube.com/watch?v=v5AOQdUlLac" title="點擊將開始播放" />
-			<YouTube id="https://www.youtube.com/watch?v=8Vt2KgRrynA" title="點擊將開始播放" />
-			<YouTube id="https://www.youtube.com/watch?v=xeATsOSGHhM" title="點擊將開始播放" />
-		</div>
-
-		<!-- Recent blogs -->
-		<div class="mx-auto max-w-3xl md:mt-12">
-			<h2 class="h2 text-center">News</h2>
-			<hr class="bg-primary-600/50 mx-auto mt-4 max-w-[30%] rounded-full border-none pt-1" />
-			<div class="mt-8 grid gap-4 md:grid-cols-2">
-				{
-					recentPosts.map((post, idx) =>
-						// first post is large post card, don't re-show it here
-						idx === 0 ? (
-							<div class="md:col-span-2">
-								<PostCard post={post} showDescription={true} />
-							</div>
-						) : (
-							<PostCard post={post} showDescription={true} />
-						),
-					)
-				}
+		<section class="videos">
+			<div class="site-container">
+				<h2 class="section-title">演出影片</h2>
+				<ul class="video-grid">
+					{
+						videos.map((video) => (
+							<li>
+								<YouTube id={video.id} playlabel={`播放 ${video.title}`} posterQuality="high" />
+								<h3>{video.title}</h3>
+								<p>{video.detail}</p>
+							</li>
+						))
+					}
+				</ul>
 			</div>
-		</div>
+		</section>
 	</div>
+
+	<dialog class="player" data-player aria-label="演出影片">
+		<button type="button" data-close-player aria-label="關閉影片">
+			<Icon name="tabler:x" class="h-7 w-7" aria-hidden="true" />
+		</button>
+		<div class="player-frame" data-player-frame></div>
+	</dialog>
 </BaseLayout>
+
+<script>
+	// Delegated so it keeps working across view-transition navigations.
+	document.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement;
+		const dialog = document.querySelector<HTMLDialogElement>("[data-player]");
+		if (!dialog) return;
+
+		if (target.closest("[data-play-hero]")) {
+			// leave ctrl/cmd/shift-click to open YouTube in a new tab
+			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+			event.preventDefault();
+			const iframe = document.createElement("iframe");
+			iframe.src = "https://www.youtube-nocookie.com/embed/sm-zJkqUJcQ?autoplay=1&start=19";
+			iframe.title = "2025《琴戀。奇響》Tico Tico no Fubá";
+			iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+			iframe.allowFullscreen = true;
+			dialog.querySelector("[data-player-frame]")?.replaceChildren(iframe);
+			// removing the iframe stops playback, including when closed with Esc
+			dialog.addEventListener(
+				"close",
+				() => dialog.querySelector("[data-player-frame]")?.replaceChildren(),
+				{ once: true },
+			);
+			dialog.showModal();
+		} else if (target === dialog || target.closest("[data-close-player]")) {
+			dialog.close();
+		}
+	});
+</script>
+
+<style is:global>
+	/* the video section runs straight into the footer on this page */
+	body#body > footer {
+		margin-top: 0;
+		margin-bottom: 0;
+		padding: 1.75rem 1rem;
+	}
+</style>
+
+<style>
+	.home {
+		--navy: #002443;
+		--ink: #14283a;
+		--muted: #51606e;
+		--gold: #e3bd8b;
+		--serif: "Noto Serif TC Variable", "Noto Serif TC", "PMingLiU", serif;
+		color: var(--ink);
+		padding-top: 4rem;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--serif);
+		font-weight: 600;
+	}
+	a:focus-visible,
+	button:focus-visible {
+		outline: 3px solid var(--gold, #e3bd8b);
+		outline-offset: 3px;
+	}
+
+	/* opening: untouched photo, name and player on a band below it */
+	.hero {
+		display: flex;
+		flex-direction: column;
+	}
+	.hero-photo {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		object-position: 50% 85%;
+	}
+	.hero-band {
+		background: var(--navy);
+		color: #fff;
+	}
+	.hero-band-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		padding-block: 1.75rem;
+	}
+	.hero-zh {
+		display: block;
+		font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+		line-height: 1.25;
+		letter-spacing: 0.06em;
+	}
+	.hero-en {
+		display: block;
+		margin-top: 0.35rem;
+		color: var(--gold);
+		font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+		line-height: 1.4;
+	}
+	.hero-play {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.hero-play-icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		background: var(--gold);
+		color: var(--navy);
+		transition: background-color 0.2s;
+	}
+	.hero-play:hover .hero-play-icon {
+		background: #fff;
+	}
+	.hero-play-label {
+		display: block;
+		font-weight: 600;
+	}
+	.hero-play-title {
+		display: block;
+		color: #c9d5e0;
+		font-size: 0.925rem;
+	}
+
+	.about {
+		display: grid;
+		gap: 2rem;
+		padding-block: 4rem;
+	}
+	.about-photo {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: 20% 50%;
+		border-radius: 4px;
+	}
+	.about-title {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		line-height: 1.5;
+	}
+	.about-lead {
+		margin-top: 1.25rem;
+		font-family: var(--serif);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.9;
+		text-wrap: balance;
+	}
+	.about-next {
+		display: inline-block;
+		margin-top: 1.75rem;
+		padding-bottom: 0.35rem;
+		border-bottom: 2px solid #b98a4e;
+		color: #003360;
+		font-family: var(--serif);
+		font-size: 1.5rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.section-title {
+		font-size: clamp(1.75rem, 3vw, 2.25rem);
+		line-height: 1.3;
+	}
+
+	.news {
+		background: #f0eadf;
+		padding-block: 4rem;
+	}
+	.news-card {
+		display: grid;
+		gap: 2rem;
+		margin-top: 2rem;
+	}
+	.news-poster {
+		width: 100%;
+		height: auto;
+		border-radius: 4px;
+		box-shadow: 0 12px 32px rgb(0 36 67 / 0.22);
+	}
+	.news-body {
+		align-self: center;
+	}
+	.news-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		color: var(--muted);
+	}
+	.news-title {
+		margin-top: 0.75rem;
+		font-size: clamp(2rem, 4vw, 3.25rem);
+		line-height: 1.35;
+	}
+	.news-description {
+		margin-top: 1rem;
+		line-height: 1.8;
+	}
+	.news-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+		padding-bottom: 0.25rem;
+		border-bottom: 2px solid #b98a4e;
+		color: #003360;
+		font-weight: 600;
+	}
+	.news-card:hover .news-more {
+		border-bottom-color: #003360;
+	}
+
+	.videos {
+		background: var(--navy);
+		color: #fff;
+		padding-block: 4rem;
+	}
+	.video-grid {
+		display: grid;
+		gap: 2.25rem 1.75rem;
+		margin-top: 2rem;
+	}
+	.video-grid h3 {
+		margin-top: 1rem;
+		font-size: 1.2rem;
+		line-height: 1.5;
+	}
+	.video-grid p {
+		margin-top: 0.25rem;
+		color: #c9d5e0;
+		font-size: 0.925rem;
+	}
+
+	.player {
+		width: min(94vw, 1100px);
+		margin: auto;
+		padding: 0;
+		background: transparent;
+		overflow: visible;
+	}
+	.player::backdrop {
+		background: rgb(0 14 28 / 0.88);
+	}
+	.player button {
+		display: block;
+		margin: 0 0 0.5rem auto;
+		padding: 0.4rem;
+		color: #fff;
+	}
+	.player-frame {
+		aspect-ratio: 16 / 9;
+		background: #000;
+	}
+	.player-frame :global(iframe) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	@media (min-width: 768px) {
+		/* photo and band together fill the first screen */
+		.hero {
+			height: calc(100svh - 4rem);
+			min-height: 34rem;
+			max-height: 62rem;
+		}
+		.hero-photo {
+			flex: 1;
+			min-height: 0;
+			aspect-ratio: auto;
+		}
+		.hero-band-inner {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.about {
+			grid-template-columns: 7fr 5fr;
+			align-items: center;
+			gap: 3.5rem;
+			padding-block: 6rem;
+		}
+		.news,
+		.videos {
+			padding-block: 5.5rem;
+		}
+		.news-card {
+			grid-template-columns: 26rem 1fr;
+			gap: 4rem;
+		}
+		.video-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.news-card {
+			grid-template-columns: 1fr 1fr;
+			gap: 2.5rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		* {
+			transition: none !important;
+		}
+	}
+</style>

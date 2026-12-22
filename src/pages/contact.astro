@@ -50,7 +50,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 					</div>
 					<button
 						type="submit"
-						class="focus-visible:ring-opacity-50 flex items-center justify-center gap-2 rounded-md bg-blue-600 p-2.5 text-white transition hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+						class="focus-visible:ring-opacity-50 flex items-center justify-center gap-2 rounded-md bg-primary-700 p-2.5 text-white transition hover:bg-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
 					>
 						Submit
 					</button>
@@ -81,9 +81,10 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 
 <style>
 	@import "tailwindcss/theme" theme(reference);
+	@import "@/styles/tailwind-theme.css" theme(reference);
 
 	.form__input {
 		@apply w-full rounded-md border border-transparent bg-gray-200 p-2.5 transition outline-none;
-		@apply focus-visible:border-blue-600/70 focus-visible:ring-2 focus-visible:ring-blue-600/50;
+		@apply focus-visible:border-primary-600/70 focus-visible:ring-2 focus-visible:ring-primary-600/50;
 	}
 </style>

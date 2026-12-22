@@ -7,8 +7,8 @@
 }
 
 .button--primary {
-	@apply text-base-100 bg-gradient-to-r from-indigo-600 to-sky-600;
-	@apply hover:opacity-90;
+	@apply bg-primary-700 text-white;
+	@apply hover:bg-primary-600;
 	@apply focus-visible:ring-primary-700 focus-visible:ring-2 focus-visible:ring-offset-2;
 }
 

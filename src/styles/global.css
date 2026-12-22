@@ -66,9 +66,9 @@
 		@apply ring-primary-700 rounded-xs ring-2;
 	}
 
-	/* main gradient. Used for tags and some headings */
+	/* accent text. Used for tags and some headings */
 	.main-text-gradient {
-		@apply bg-gradient-to-r from-indigo-600 to-sky-600 bg-clip-text text-transparent;
+		@apply text-primary-600;
 	}
 
 	.rotate-180 {
